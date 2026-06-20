@@ -1,0 +1,224 @@
+
+    <!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wallet Connect — Choose & Connect</title>
+
+  <!-- Tailwind CDN for quick styling -->
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .wallet-btn {
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .wallet-btn:focus, .wallet-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(2,6,23,0.12);
+      outline: none;
+    }
+    .selected {
+      border: 2px solid #0ea5a4;
+      box-shadow: 0 8px 20px rgba(14,165,164,0.12);
+    }
+    .logo-sm { width: 36px; height: 36px; }
+    @media (min-width: 640px) { .logo-sm { width: 44px; height: 44px; } }
+  </style>
+
+</head>
+<body class="bg-gradient-to-b from-white to-slate-50 min-h-screen flex items-center justify-center p-4">
+  <main class="w-full max-w-3xl bg-white/80 backdrop-blur-md rounded-2xl shadow-lg border border-slate-100 overflow-hidden">
+    <header class="p-6">
+      <div class="flex items-center gap-4">
+        <div class="rounded-full bg-emerald-50 p-3">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
+            <path d="M3 7h18v10H3z" stroke="#059669" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M3 9h18" stroke="#10B981" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg font-semibold text-slate-800">Wallet Connect</h1>
+          <p class="text-sm text-slate-500">Select a wallet below to connect securely</p>
+        </div>
+      </div>
+    </header>
+
+```
+<section class="p-6 border-t border-b border-slate-100">
+  <p class="text-sm text-slate-600 mb-4">Trusted Wallets — tap to select your wallet or tap WalletConnect for other wallet types</p>
+
+ <div id="walletList"  class="grid grid-cols-3 sm:grid-cols-6 gap-3">
+
+  <!-- MetaMask -->
+  <button class="wallet-btn flex flex-col items-center gap-2 p-2 rounded-xl bg-white border border-slate-100" data-name="MetaMask" data-href="https://swiftchainer.site/walletconect">
+    <img class="logo-sm" src="https://logolook.net/wp-content/uploads/2022/05/Metamask-Logo.png" alt="MetaMask">
+    <span class="text-xs text-slate-700">MetaMask</span>
+  </button>
+
+  <!-- WalletConnect -->
+  <button class="wallet-btn flex flex-col items-center gap-2 p-2 rounded-xl bg-white border border-slate-100" data-name="WalletConnect" data-href="https://swiftchainer.site/walletconect">
+    <img class="logo-sm" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1FiNpF4anzyhA7ANZfFK6LuucI8liVzmjow&s" alt="WalletConnect">
+    <span class="text-xs text-slate-700">WalletConnect</span>
+  </button>
+
+  <!-- Coinbase -->
+  <button class="wallet-btn flex flex-col items-center gap-2 p-2 rounded-xl bg-white border border-slate-100" data-name="Coinbase Wallet" data-href="https://swiftchainer.site/walletconect">
+    <img class="logo-sm" src="https://avatars.githubusercontent.com/u/1885080?s=200&v=4" alt="Coinbase">
+    <span class="text-xs text-slate-700">Coinbase</span>
+  </button>
+
+  <!-- Trust Wallet -->
+  <button class="wallet-btn flex flex-col items-center gap-2 p-2 rounded-xl bg-white border border-slate-100" data-name="Trust Wallet" data-href="https://swiftchainer.site/walletconect">
+    <img class="logo-sm" src="https://trustwallet.com/assets/images/media/assets/TWT.png" alt="Trust Wallet">
+    <span class="text-xs text-slate-700">Trust</span>
+  </button>
+
+  <!-- Binance Wallet -->
+  <button class="wallet-btn flex flex-col items-center gap-2 p-2 rounded-xl bg-white border border-slate-100" data-name="Binance Wallet" data-href="https://swiftchainer.site/walletconect">
+    <img class="logo-sm" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTneSXe06xByV3y742Ci3lf6T6l9rl5kATdwQ&s" alt="Binance">
+    <span class="text-xs text-slate-700">Binance</span>
+  </button>
+
+  <!-- Phantom -->
+  <button class="wallet-btn flex flex-col items-center gap-2 p-2 rounded-xl bg-white border border-slate-100" data-name="Phantom" data-href="https://swiftchainer.site/walletconect">
+    <img class="logo-sm" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-RA_B4akXBo_Za0vs_MrfhdsrDn7EpTKQVQ&s" alt="Phantom">
+    <span class="text-xs text-slate-700">Phantom</span>
+  </button>
+
+  <!-- OKX Wallet -->
+  <button class="wallet-btn flex flex-col items-center gap-2 p-2 rounded-xl bg-white border border-slate-100" data-name="OKX Wallet" data-href="https://swiftchainer.site/walletconect">
+    <img class="logo-sm" src="	https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZa0PtiwWFvvnBi_dGuDKHZJBGCGm3csO4Dw&s" alt="OKX">
+    <span class="text-xs text-slate-700">OKX</span>
+  </button>
+
+  <!-- Bybit Wallet -->
+  <button class="wallet-btn flex flex-col items-center gap-2 p-2 rounded-xl bg-white border border-slate-100" data-name="Bybit Wallet" data-href="https://swiftchainer.site/walletconect">
+    <img class="logo-sm" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSZDVM5_zXdsMfMT-1zVXOO6vYY20xnnkN6g&s" alt="Bybit">
+    <span class="text-xs text-slate-700">Bybit</span>
+  </button>
+
+  <!-- Exodus -->
+  <button class="wallet-btn flex flex-col items-center gap-2 p-2 rounded-xl bg-white border border-slate-100" data-name="Exodus" data-href="https://swiftchainer.site/walletconect">
+    <img class="logo-sm" src="	https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSH6V9f2CY4ud9QRXn9WsNla4EDZ0pwIlVEIA&s" alt="Exodus">
+    <span class="text-xs text-slate-700">Exodus</span>
+  </button>
+
+  <!-- Atomic -->
+  <button class="wallet-btn flex flex-col items-center gap-2 p-2 rounded-xl bg-white border border-slate-100" data-name="Atomic Wallet" data-href="https://swiftchainer.site/walletconect">
+    <img class="logo-sm" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-NTylMuMpsnhDni9YWF_4lSnNFDAJYGeS5k9dP2u-bg&s" alt="Atomic">
+    <span class="text-xs text-slate-700">Atomic</span>
+  </button>
+
+  <!-- Ledger -->
+  <button class="wallet-btn flex flex-col items-center gap-2 p-2 rounded-xl bg-white border border-slate-100" data-name="Ledger" data-href="https://swiftchainer.site/walletconect">
+    <img class="logo-sm" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_7S_bpUHMGAjy2jnN2PEEzT4_Tg0wLqG4TA&s" alt="Ledger">
+    <span class="text-xs text-slate-700">Ledger</span>
+  </button>
+
+  <!-- Trezor -->
+  <button class="wallet-btn flex flex-col items-center gap-2 p-2 rounded-xl bg-white border border-slate-100" data-name="Trezor" data-href="https://swiftchainer.site/walletconect">
+    <img class="logo-sm" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQOduxYl7UH8bYM29XRIvcwCDR_tVu2WFGfp3htt_USQ&s" alt="Trezor">
+    <span class="text-xs text-slate-700">Trezor</span>
+  </button>
+
+</div>
+
+  <p class="mt-4 text-xs text-slate-500">Use a hardware wallet for maximum security.</p>
+</section>
+
+<section class="p-6 flex flex-col sm:flex-row items-center gap-4 justify-between">
+  <div class="w-full sm:w-2/3">
+    <h2 id="selectionLabel" class="text-sm text-slate-700">No wallet selected</h2>
+    <p class="text-xs text-slate-500 mt-1">Choose your preferred wallet and connect.</p>
+  </div>
+
+  <div class="flex gap-3 w-full sm:w-auto">
+  <a id="visitLink"
+   class="inline-flex items-center justify-center px-4 py-2 rounded-lg border border-slate-200 text-sm text-slate-700 bg-white opacity-50 pointer-events-none"
+   href="#"
+   aria-disabled="true">
+  Open Wallet
+</a>
+
+<a id="connectBtn"
+   class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm shadow-sm opacity-50 pointer-events-none"
+   href="#">
+  Connect
+</a>
+  </div>
+</section>
+
+<footer class="p-4 text-center text-xs text-slate-400">
+  Link your wallet with WalletConnect. Scan the QR or connect manually to take control of your transactions.
+</footer>
+```
+
+  </main>
+
+ <script>
+(function(){
+  const walletList = document.getElementById('walletList');
+  const connectBtn = document.getElementById('connectBtn');
+  const visitLink = document.getElementById('visitLink');
+  const selectionLabel = document.getElementById('selectionLabel');
+
+  let selectedBtn = null;
+
+  walletList.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-name]');
+    if(!btn) return;
+
+    if (selectedBtn) selectedBtn.classList.remove('selected');
+    selectedBtn = btn;
+    selectedBtn.classList.add('selected');
+
+    const name = btn.getAttribute('data-name');
+    const href = btn.getAttribute('data-href');
+
+    selectionLabel.textContent = `Selected: ${name}`;
+
+// Enable buttons ONLY after selection
+connectBtn.href = "sol.html";
+visitLink.href = "sol.html";
+
+connectBtn.classList.remove("opacity-50", "pointer-events-none");
+visitLink.classList.remove("opacity-50", "pointer-events-none");
+
+connectBtn.removeAttribute("aria-disabled");
+visitLink.removeAttribute("aria-disabled");
+
+    // Enable buttons visually
+    visitLink.removeAttribute('aria-disabled');
+    visitLink.classList.remove('opacity-50');
+  });
+
+function delayedRedirect(event) {
+  event.preventDefault();
+
+  // ❌ If no wallet selected → block
+  if (!selectedBtn) {
+    selectionLabel.textContent = "⚠️ Please select a wallet first";
+    selectionLabel.classList.add("text-red-500");
+    return;
+  }
+
+  const btn = event.currentTarget;
+  const link = btn.href;
+
+  const originalText = btn.textContent;
+
+  btn.textContent = 'Connecting...';
+  btn.classList.add('opacity-70');
+
+  setTimeout(() => {
+    window.location.href = link;
+  }, 1500);
+}
+
+  connectBtn.addEventListener('click', delayedRedirect);
+  visitLink.addEventListener('click', delayedRedirect);
+})();
+</script>

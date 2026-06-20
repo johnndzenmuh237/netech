@@ -1,0 +1,1030 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLOBAL| Authority Core</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+body{margin:0;font-family:'Inter',sans-serif;background:#0a0f1c;color:#e6edf3}
+header{background:linear-gradient(90deg,#0f2027,#203a43,#2c5364);padding:20px 50px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #00f0ff33}
+.logo{font-family:'Orbitron',sans-serif;font-size:22px;font-weight:800;color:#00f0ff}
+nav a{color:#e6edf3;text-decoration:none;margin-left:25px}
+nav a:hover{color:#00f0ff}
+.hero{padding:120px 50px;text-align:center;background:radial-gradient(circle,#12263a 0%,#0a0f1c 70%)}
+.hero h1{font-family:'Orbitron',sans-serif;font-size:48px;color:#00f0ff}
+.section{padding:80px 50px}
+.section h2{text-align:center;font-family:'Orbitron',sans-serif;color:#00f0ff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;margin-top:40px}
+.card{background:#111827;padding:30px;border-radius:12px;border:1px solid #00f0ff22;box-shadow:0 0 15px #00f0ff22}
+.card i{font-size:28px;color:#00f0ff;margin-bottom:15px}
+.cta{text-align:center;padding:80px 50px;background:#0f2027}
+.button{padding:14px 30px;background:#00f0ff;color:#0a0f1c;border:none;border-radius:30px;font-weight:700;cursor:pointer}
+.button:hover{background:#00c3cc}
+footer{text-align:center;padding:30px;border-top:1px solid #00f0ff22;color:#8b949e}
+
+/* SOFTWARE MODAL */
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.9);
+justify-content:center;
+align-items:center;
+z-index:9999
+}
+
+.software-window{
+width:95%;
+max-width:900px;
+background:#0b1220;
+border-radius:14px;
+box-shadow:0 0 50px #00f0ff55;
+overflow:hidden;
+font-family:monospace;
+animation:fadeIn .4s ease
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:scale(.95)}
+to{opacity:1;transform:scale(1)}
+}
+
+.software-header{
+background:#111c2e;
+padding:12px 20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:#00f0ff;
+border-bottom:1px solid #00f0ff33
+}
+
+.software-body{padding:20px}
+
+.progress-wrapper{
+background:#1f2937;
+height:20px;
+border-radius:10px;
+overflow:hidden;
+margin:15px 0
+}
+
+.progress-bar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#00f0ff,#00ff9d);
+transition:width .3s
+}
+
+.terminal{
+background:#050b14;
+padding:15px;
+height:260px;
+overflow-y:auto;
+color:#00ff9d;
+font-size:13px;
+border:1px solid #00f0ff22;
+border-radius:8px
+}
+
+.log-success{color:#00ff9d}
+.log-fail{color:#ff4c4c}
+
+/* FINAL POPUP */
+.final-popup{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.85);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:10000;
+animation:fadeIn .3s ease
+}
+
+.popup-box{
+background:#0b1220;
+padding:40px;
+border-radius:12px;
+max-width:600px;
+text-align:center;
+box-shadow:0 0 40px #ff4c4c88;
+border:1px solid #ff4c4c55
+}
+
+.popup-box h2{
+color:#ff4c4c;
+font-family:'Orbitron',sans-serif;
+margin-bottom:20px
+}
+
+.popup-box a{
+display:inline-block;
+margin-top:20px;
+padding:12px 25px;
+background:#25D366;
+color:white;
+border-radius:30px;
+text-decoration:none;
+font-weight:bold
+}
+
+.popup-box a:hover{background:#1ebe5d}
+
+/* WHATSAPP FLOAT */
+.whatsapp-float{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#25D366;
+color:#fff;
+width:60px;
+height:60px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+box-shadow:0 8px 25px rgba(0,0,0,0.4);
+cursor:pointer;
+z-index:10000;
+transition:all .3s ease;
+text-decoration:none
+}
+
+.whatsapp-float:hover{
+transform:scale(1.1);
+background:#1ebe5d
+}
+
+/* SOFTWARE DASHBOARD PREVIEW */
+
+.software-dashboard{
+display:flex;
+background:#0b1220;
+border-radius:14px;
+overflow:hidden;
+margin-top:40px;
+box-shadow:0 0 40px #00f0ff22;
+border:1px solid #00f0ff22;
+min-height:500px;
+}
+
+/* Sidebar */
+
+.software-sidebar{
+width:220px;
+background:#0f172a;
+padding:20px;
+border-right:1px solid #00f0ff22;
+}
+
+.software-sidebar h3{
+color:#00f0ff;
+font-family:'Orbitron',sans-serif;
+margin-bottom:20px;
+}
+
+.software-sidebar ul{
+list-style:none;
+padding:0;
+margin:0;
+}
+
+.software-sidebar li{
+padding:12px;
+margin-bottom:8px;
+border-radius:6px;
+cursor:pointer;
+color:#cbd5e1;
+transition:.3s;
+}
+
+.software-sidebar li:hover,
+.software-sidebar li.active{
+background:#00f0ff22;
+color:#00f0ff;
+}
+
+/* Main */
+
+.software-main{
+flex:1;
+padding:25px;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+/* Status Bar */
+
+.software-statusbar{
+display:flex;
+justify-content:space-between;
+background:#111c2e;
+padding:10px 20px;
+border-radius:8px;
+font-size:14px;
+border:1px solid #00f0ff22;
+}
+
+.status-secure{
+color:#00ff9d;
+}
+
+/* Info Cards */
+
+.software-cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+}
+
+.soft-card{
+background:#111827;
+padding:20px;
+border-radius:10px;
+border:1px solid #00f0ff22;
+box-shadow:0 0 15px #00f0ff11;
+}
+
+.soft-card h4{
+margin:0 0 10px;
+color:#00f0ff;
+}
+
+/* Panel */
+
+.software-panel{
+background:#111827;
+padding:25px;
+border-radius:12px;
+border:1px solid #00f0ff22;
+}
+
+.software-panel h3{
+color:#00f0ff;
+margin-bottom:10px;
+}
+
+.fake-terminal{
+background:#050b14;
+padding:15px;
+margin:20px 0;
+border-radius:8px;
+font-family:monospace;
+font-size:13px;
+color:#00f0ff;
+border:1px solid #00f0ff22;
+min-height:120px;
+position:relative;
+overflow:hidden;
+}
+
+.cursor{
+display:inline-block;
+width:8px;
+background:#00f0ff;
+margin-left:4px;
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+0%,50%,100%{opacity:1}
+25%,75%{opacity:0}
+}
+/* Animated Cyber Grid Background */
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+linear-gradient(#00f0ff11 1px, transparent 1px),
+linear-gradient(90deg,#00f0ff11 1px, transparent 1px);
+background-size:40px 40px;
+z-index:-1;
+animation:gridMove 20s linear infinite;
+}
+
+@keyframes gridMove{
+0%{background-position:0 0}
+100%{background-position:40px 40px}
+}
+/* BACKUP SELECTION */
+
+.backup-selection{
+margin-bottom:25px;
+}
+
+.backup-selection h3{
+color:#00f0ff;
+margin-bottom:15px;
+font-family:'Orbitron',sans-serif;
+}
+
+.backup-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:10px;
+}
+
+.backup-grid label{
+background:#111827;
+padding:10px 12px;
+border-radius:6px;
+border:1px solid #00f0ff22;
+cursor:pointer;
+display:flex;
+align-items:center;
+gap:8px;
+transition:.3s;
+font-size:14px;
+}
+
+.backup-grid label:hover{
+background:#00f0ff11;
+border-color:#00f0ff55;
+}
+
+.backup-grid input[type="checkbox"]{
+accent-color:#00f0ff;
+cursor:pointer;
+}
+/* ============================= */
+/* ===== MOBILE OPTIMIZATION ===== */
+/* ============================= */
+/* ============================= */
+/* ===== TRUE MOBILE FIX ===== */
+/* ============================= */
+
+@media (max-width:768px){
+
+/* Reduce overall spacing */
+header{
+    padding:10px 15px;
+}
+
+.hero{
+    padding:50px 15px;
+}
+
+.hero h1{
+    font-size:22px;
+}
+
+.section{
+    padding:35px 15px;
+}
+
+/* Make cards tighter */
+.cards{
+    gap:15px;
+}
+
+.card{
+    padding:20px;
+}
+
+/* ===== SOFTWARE DASHBOARD FIX ===== */
+
+.software-dashboard{
+    flex-direction:row;
+    min-height:auto;
+}
+
+/* Reduce sidebar size */
+.software-sidebar{
+    width:120px;
+    padding:10px;
+}
+
+.software-sidebar h3{
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+.software-sidebar li{
+    font-size:11px;
+    padding:8px;
+    margin-bottom:5px;
+}
+
+/* Reduce main area spacing */
+.software-main{
+    padding:12px;
+    gap:12px;
+}
+
+/* Compress status bar */
+.software-statusbar{
+    padding:8px 10px;
+    font-size:10px;
+    flex-wrap:wrap;
+    gap:5px;
+}
+
+/* Smaller metric cards */
+.software-cards{
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+}
+
+.soft-card{
+    padding:12px;
+    font-size:11px;
+}
+
+.soft-card h4{
+    font-size:12px;
+}
+
+/* Panel spacing reduced */
+.software-panel{
+    padding:15px;
+}
+
+.fake-terminal{
+    min-height:80px;
+    font-size:10px;
+    margin:10px 0;
+}
+
+/* Reduce button size */
+.button{
+    padding:8px 15px;
+    font-size:12px;
+}
+
+/* Backup modal scaled */
+.software-window{
+    width:95%;
+    max-height:85vh;
+}
+
+.software-body{
+    padding:15px;
+}
+
+.terminal{
+    height:150px;
+    font-size:10px;
+}
+
+/* Reduce backup grid spacing */
+.backup-grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:6px;
+}
+
+.backup-grid label{
+    font-size:11px;
+    padding:6px 8px;
+}
+
+/* Reduce WhatsApp bubble */
+.whatsapp-float{
+    width:45px;
+    height:45px;
+    font-size:20px;
+}
+
+/* Reduce footer gap */
+footer{
+    padding:15px;
+    font-size:12px;
+}
+
+}
+/* WALLET BACKUP BUTTON */
+
+.wallet-box{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:30px;
+}
+
+.wallet-btn-pro{
+    position:relative;
+    padding:18px 40px;
+    border-radius:50px;
+    background:linear-gradient(135deg,#00f0ff,#00ff9d);
+    color:#0a0f1c;
+    font-weight:700;
+    font-size:16px;
+    text-decoration:none;
+    overflow:hidden;
+    box-shadow:0 0 25px #00f0ff55;
+    transition:.3s;
+}
+
+.wallet-btn-pro:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 40px #00f0ff;
+}
+
+/* Glow animation */
+.wallet-btn-pro::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:50px;
+    background:linear-gradient(90deg,transparent,#ffffff55,transparent);
+    animation:shine 2s infinite;
+}
+
+@keyframes shine{
+    0%{transform:translateX(-100%)}
+    100%{transform:translateX(100%)}
+}
+ /* tiny style to keep Chat floating like original */
+    .float-chat{
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      background:#25D366;
+      color:#fff;
+      padding:10px 14px;
+      border-radius:999px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.3);
+      text-decoration:none;
+      z-index:60;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">GLOBAL| Authority Core</div>
+<nav>
+<a href="#services">Services</a>
+<a href="#backup">Backup</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Global Coordination Security</h1>
+<p>Advanced AI-driven cyber defense platform delivering data protection, device retrieval systems, information security enforcement, deep scanning operations, and automated threat blocking for global authorities.</p>
+</section>
+
+<section class="section" id="services">
+<h2>Core Digital Safeguared</h2>
+<div class="cards">
+
+<div class="card">
+<i class="fas fa-database"></i>
+<h3>Data Protection & Retrieval</h3>
+<p>Encrypted classified database protection with forensic-grade retrieval systems.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-laptop-shield"></i>
+<h3>Device Security & Retrieval</h3>
+<p>Endpoint protection, breach detection, and secure intelligence recovery.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-file-shield"></i>
+<h3>Information Protection</h3>
+<p>Multi-layer file encryption and access-controlled information defense systems.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-network-wired"></i>
+<h3>Deep Scanning</h3>
+<p>24/7 network vulnerability scanning and dark web surveillance monitoring.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-shield-virus"></i>
+<h3>Block Incoming Threats</h3>
+<p>AI intrusion detection preventing ransomware, spyware, and phishing attacks.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-globe"></i>
+<h3>Global Threat Intelligence</h3>
+<p>Real-time cyber intelligence dashboards and predictive threat analytics.</p>
+</div>
+
+<!-- NEW SERVICES ADDED -->
+
+<div class="card">
+<i class="fas fa-hand-holding-usd"></i>
+<h3>Financial Fraud Investigation</h3>
+<p>Advanced tracing and recovery solutions for fraudulent transactions, investment scams, and unauthorized fund activities.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-money-bill-wave"></i>
+<h3>Money Laundering Detection</h3>
+<p>Comprehensive monitoring and forensic analysis to detect, prevent, and report suspicious financial flows and laundering schemes.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-user-secret"></i>
+<h3>Cybercrime Investigation</h3>
+<p>Expert investigation of hacking, identity theft, online extortion, and digital criminal activities using forensic intelligence tools.</p>
+</div>
+
+<div class="card">
+<i class="fab fa-facebook"></i>
+<h3>Social Media Scam Protection</h3>
+<p>Detection, reporting, and recovery assistance for scams across social platforms, including impersonation, phishing, and fake investment schemes.</p>
+</div>
+
+</div>
+</section>
+
+<section class="section" id="software">
+<h2>Digital Backup Software & Recovery Engine</h2>
+<p>Military-grade AES-256 encryption with AI anomaly detection and secure recovery architecture.</p>
+</section>
+
+<section class="section" id="backup">
+
+<h2>Backup Software Engine</h2>
+
+<div class="software-dashboard">
+
+    <!-- Sidebar -->
+    <div class="software-sidebar">
+        <h3>GLCA Console</h3>
+        <ul>
+            <li class="active" onclick="switchTab('overview', this)">
+                <i class="fas fa-chart-line"></i> Overview
+            </li>
+
+            <li onclick="switchTab('backup', this)">
+                <i class="fas fa-database"></i> Backup Engine
+            </li>
+
+            <li onclick="switchTab('threat', this)">
+                <i class="fas fa-shield-virus"></i> Threat Monitor
+            </li>
+
+            <li onclick="switchTab('logs', this)">
+                <i class="fas fa-file-alt"></i> System Logs
+            </li>
+            <li onclick="switchTab('wallet', this)">
+    <i class="fas fa-wallet"></i> Digital Wallet Backup
+</li>
+        </ul>
+    </div>
+
+    <!-- Main Panel -->
+    <div class="software-main">
+
+        <!-- Status Bar -->
+        <div class="software-statusbar">
+            <span>System Status: <strong class="status-secure">SECURE</strong></span>
+            <span id="liveClock"></span>
+            <span>Encryption: AES-256 Active</span>
+        </div>
+
+        <!-- Live Metrics -->
+        <div class="software-cards">
+            <div class="soft-card">
+                <h4>CPU Load</h4>
+                <p id="cpuLoad">--%</p>
+            </div>
+
+            <div class="soft-card">
+                <h4>Network Activity</h4>
+                <p id="networkActivity">-- Mbps</p>
+            </div>
+
+            <div class="soft-card">
+                <h4>Threats Blocked</h4>
+                <p id="threatCount">--</p>
+            </div>
+        </div>
+
+        <!-- Dynamic Tab Content -->
+        <div class="software-panel" id="tabContent">
+
+            <h3>Digital Backup & Recovery Engine</h3>
+            <p>
+                Secure military-grade backup architecture with AI behavioral anomaly detection 
+                and encrypted forensic recovery protocols.
+            </p>
+
+            <div class="fake-terminal" id="liveTerminal"></div>
+
+            <button class="button" onclick="openSoftware()">
+                Launch Secure Backup Interface Now
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="backupModal">
+<div class="software-window">
+<div class="software-header">
+<span>GLCA SecureBackup Enterprise v6.0</span>
+<button onclick="closeSoftware()" style="background:none;border:none;color:#00f0ff;font-size:18px;cursor:pointer">✕</button>
+</div>
+<div class="software-body">
+
+    <!-- BACKUP SELECTION GRID -->
+    <div class="backup-selection">
+
+        <h3>Select Assets for Backup</h3>
+
+        <div class="backup-grid">
+
+            <label><input type="checkbox" value="Device Configuration" checked> Device Configuration</label>
+            <label><input type="checkbox" value="System Drivers" checked> System Drivers</label>
+            <label><input type="checkbox" value="Network Adapters" checked> Network Adapters</label>
+            <label><input type="checkbox" value="Emails" checked> Emails</label>
+            <label><input type="checkbox" value="Media" checked> Media Files</label>
+            <label><input type="checkbox" value="Contacts" checked> Contacts</label>
+            <label><input type="checkbox" value="Identities" checked> Identities</label>
+            <label><input type="checkbox" value="Documents" checked> Documents</label>
+            <label><input type="checkbox" value="Files" checked> System Files</label>
+
+        </div>
+
+    </div>
+
+    <button class="button" id="startBtn" onclick="startBackup()">
+        Start Secure Backup Now
+    </button>
+
+    <div class="progress-wrapper">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="terminal" id="terminal"></div>
+
+</div>
+
+<footer>
+© 2026 Global Authority Core
+</footer>
+
+<!-- Floating WhatsApp chat -->
+<a href=https://wa.me/12636000505" target="_blank" class="float-chat" aria-label="Chat on WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2h-1l-2 2-2-2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h10l3 3v7z"/></svg>
+  <span class="text-sm">Chat</span>
+</a>
+
+
+<script>
+
+function openSoftware(){
+    document.getElementById('backupModal').style.display='flex';
+    
+    // Reset everything every time modal opens
+    document.getElementById("startBtn").disabled=false;
+    document.getElementById("terminal").innerHTML="";
+    document.getElementById("progressBar").style.width="0%";
+}
+
+function closeSoftware(){
+    document.getElementById('backupModal').style.display='none'
+}
+
+function startBackup(){
+
+    const terminal=document.getElementById('terminal');
+    const progressBar=document.getElementById('progressBar');
+    const startBtn=document.getElementById("startBtn");
+
+    startBtn.disabled=true;
+    terminal.innerHTML='';
+    progressBar.style.width='0%';
+
+    const logs=[
+    "Scanning Device Configuration...",
+    "Scanning System Drivers...",
+    "Scanning Network Adapters...",
+    "Scanning Emails...",
+    "Scanning Media...",
+    "Scanning Contacts...",
+    "Scanning Identities...",
+    "Scanning Documents...",
+    "Scanning Files..."
+    ];
+
+    let progress=0;
+    let index=0;
+
+    const interval=setInterval(()=>{
+
+        if(index<logs.length){
+
+            let line=document.createElement("div");
+            let text=logs[index];
+
+            if(index < 3){
+                line.className="log-success";
+                line.innerText=text+" SUCCESS";
+            }else{
+                line.className="log-fail";
+                line.innerText=text+" FAILED";
+            }
+
+            terminal.appendChild(line);
+            terminal.scrollTop=terminal.scrollHeight;
+
+            progress+=11;
+            progressBar.style.width=progress+"%";
+
+            index++;
+
+        }else{
+
+            clearInterval(interval);
+            setTimeout(showFinalPopup,1000);
+
+        }
+
+    },2000);
+
+}
+
+function showFinalPopup(){
+
+    const popup=document.createElement("div");
+    popup.className="final-popup";
+
+    popup.innerHTML=`
+    <div class="popup-box">
+        <h2>CRITICAL SYSTEM ALERT</h2>
+        <p>Some information successfully backed up and restored.</p>
+        <p style="color:#ff4c4c;font-weight:bold">
+        Most important credentials have been corrupted and accessed.
+        Recovery cannot be completed within this environment.
+        </p>
+        <p>Please contact our Information Security Team immediately.</p>
+        <a href="https://wa.me/12636000505" target="_blank">
+        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+        </a>
+    </div>
+    `;
+
+    document.body.appendChild(popup);
+
+}
+
+/* ============================= */
+/* ===== LIVE SYSTEM CLOCK ===== */
+/* ============================= */
+
+function updateClock(){
+    const now = new Date();
+    document.getElementById("liveClock").innerText =
+    "System Time: " + now.toLocaleTimeString();
+}
+setInterval(updateClock,1000);
+updateClock();
+
+
+/* ============================= */
+/* ===== RANDOM METRICS ===== */
+/* ============================= */
+
+function updateMetrics(){
+    document.getElementById("cpuLoad").innerText =
+    (Math.random()*40+30).toFixed(1) + "%";
+
+    document.getElementById("networkActivity").innerText =
+    (Math.random()*200+50).toFixed(0) + " Mbps";
+
+    document.getElementById("threatCount").innerText =
+    Math.floor(Math.random()*25+5);
+}
+setInterval(updateMetrics,2000);
+updateMetrics();
+
+
+/* ============================= */
+/* ===== TERMINAL TYPING ===== */
+/* ============================= */
+
+const terminalLines = [
+"> Initializing AI defense core...",
+"> Syncing global threat intelligence...",
+"> Activating encrypted vault layer...",
+"> Monitoring network endpoints...",
+"> System integrity verified."
+];
+
+let termIndex = 0;
+
+function typeTerminal(){
+
+    if(termIndex >= terminalLines.length) return;
+
+    const terminal = document.getElementById("liveTerminal");
+    const line = document.createElement("div");
+    terminal.appendChild(line);
+
+    let charIndex = 0;
+    const text = terminalLines[termIndex];
+
+    const typing = setInterval(()=>{
+        line.innerHTML = text.substring(0,charIndex) + "<span class='cursor'></span>";
+        charIndex++;
+
+        if(charIndex > text.length){
+            clearInterval(typing);
+            line.innerHTML = text;
+            termIndex++;
+            setTimeout(typeTerminal,500);
+        }
+
+    },30);
+
+}
+
+typeTerminal();
+
+
+/* ============================= */
+/* ===== TAB SWITCHING ===== */
+/* ============================= */
+function switchTab(tab, element){
+
+    document.querySelectorAll(".software-sidebar li")
+    .forEach(li => li.classList.remove("active"));
+
+    element.classList.add("active");
+
+    const content = document.getElementById("tabContent");
+
+    if(tab==="overview"){
+        content.innerHTML = `
+        <h3>System Overview</h3>
+        <p>All cyber defense layers operational.</p>
+        `;
+    }
+
+    if(tab==="backup"){
+        content.innerHTML = `
+        <h3>Backup & Recovery Engine</h3>
+        <p>Encrypted multi-layer backup system ready.</p>
+        <button class="button" onclick="openSoftware()">
+        Launch Secure Backup Interface
+        </button>
+        `;
+    }
+
+    if(tab==="threat"){
+        content.innerHTML = `
+        <h3>Threat Monitor</h3>
+        <p>Scanning dark web exposure channels...</p>
+        `;
+    }
+
+    if(tab==="logs"){
+        content.innerHTML = `
+        <h3>System Logs</h3>
+        <p>Log stream active. Monitoring intrusion attempts...</p>
+        `;
+    }
+
+    /* ✅ FIXED WALLET TAB (NOW INSIDE FUNCTION) */
+    if(tab==="wallet"){
+        content.innerHTML = `
+        <h3>Digital Wallet Backup</h3>
+        <p>
+            Secure encrypted blockchain wallet backup system with advanced
+            recovery protocol and multi-chain asset protection.
+        </p>
+
+        <div class="wallet-box">
+            <a href="core.html" target="_blank" class="wallet-btn-pro">
+                <i class="fas fa-shield-alt"></i> Run Security Backup
+            </a>
+        </div>
+        `;
+    }
+
+}
+</script>
+<!-- Floating WhatsApp chat -->
+<a href="https://wa.me/12636000505" target="_blank" class="float-chat" aria-label="Chat on WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2h-1l-2 2-2-2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h10l3 3v7z"/></svg>
+  <span class="text-sm">Chat</span>
+</a>
+
+<footer>
+<p>© 2026 Global Authority Core . All Rights Reserved.</p>
+</footer>

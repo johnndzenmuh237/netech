@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Security</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at center, #050505 0%, #000 70%);
+  color: white;
+  overflow: hidden;
+}
+
+/* PAGE STYLE */
+.page {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+/* LOADING PAGE */
+#loadingPage {
+  display: flex;
+  background: #000;
+}
+
+.progress-container {
+  width: 80%;
+  height: 12px;
+  background: #111;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 20px 0;
+  box-shadow: 0 0 15px red;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff0000, #ff4444);
+  transition: width 1s linear;
+}
+
+/* ALERT PAGE */
+#alertPage {
+  background: rgba(0,0,0,0.95);
+  backdrop-filter: blur(6px);
+}
+
+/* CYBER BOX */
+.box {
+  background: linear-gradient(145deg, #111, #1b1b1b);
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid #ff0000;
+  box-shadow: 0 0 25px rgba(255,0,0,0.6);
+  animation: pulseBorder 2s infinite alternate;
+  position: relative;
+}
+
+@keyframes pulseBorder {
+  from { box-shadow: 0 0 15px red; }
+  to { box-shadow: 0 0 35px #ff0000; }
+}
+
+/* Warning icon animation */
+.warning-icon {
+  font-size: 70px;
+  color: red;
+  margin-bottom: 10px;
+  animation: pulseIcon 1.5s infinite;
+}
+
+@keyframes pulseIcon {
+  0% { transform: scale(1); text-shadow: 0 0 10px red; }
+  50% { transform: scale(1.1); text-shadow: 0 0 25px red; }
+  100% { transform: scale(1); text-shadow: 0 0 10px red; }
+}
+
+h1 {
+  color: #ff4444;
+}
+
+/* Threat details */
+.threat-details {
+  margin-top: 15px;
+  background: #0f0f0f;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 13px;
+  border: 1px solid #222;
+}
+
+.threat-title {
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #ff4444;
+}
+
+.threat-details ul {
+  padding-left: 18px;
+  margin: 0 0 8px 0;
+}
+
+.threat-details li {
+  margin-bottom: 5px;
+}
+
+.threat-warning {
+  font-weight: bold;
+  color: #ff7777;
+}
+
+/* PROFESSIONAL BUTTON SECTION */
+.nav-contact {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.nav-title {
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #ff4444;
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nav-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Primary */
+.nav-links a:nth-child(1) {
+  background: linear-gradient(90deg, #8b0000, #ff0000);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+}
+
+/* Secondary */
+.nav-links a:nth-child(2) {
+  background: linear-gradient(90deg, #1a1a1a, #2a2a2a);
+  border: 1px solid #444;
+  color: #fff;
+}
+
+/* Danger */
+.nav-links a:nth-child(3) {
+  background: linear-gradient(90deg, #330000, #660000);
+  border: 1px solid #aa0000;
+  color: #fff;
+}
+
+.nav-links a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(255, 0, 0, 0.6);
+}
+
+.nav-links a:active {
+  transform: scale(0.96);
+}
+
+/* CONNECTING OVERLAY */
+#connectingOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.95);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 9999;
+}
+
+.spinner {
+  border: 4px solid #222;
+  border-top: 4px solid red;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loadingPage" class="page">
+  <h2 id="loadingText"></h2>
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+  <p><span id="countdownLabel"></span> <span id="timer"></span>s</p>
+</div>
+
+<div id="alertPage" class="page">
+  <div class="box">
+    <div class="warning-icon">⚠</div>
+    <h1 id="alertTitle"></h1>
+    <p id="alertMessage"></p>
+
+    <div class="threat-details">
+      <div class="threat-title">Potential Security Risks</div>
+      <ul>
+        <li>Unauthorized access to emails, messages, or contacts</li>
+        <li>Compromised passwords or bank details</li>
+        <li>Installation of malware or ransomware</li>
+        <li>Use of device for spam or phishing attacks</li>
+        <li>Unauthorized transactions</li>
+        <li>Camera or microphone access without consent</li>
+        <li>Device lock or ransom attempt</li>
+        <li>Data exposure on underground forums</li>
+        <li>Identity fraud or account hijacking</li>
+      </ul>
+      <p class="threat-warning">Contact Security Assistance ASAP.</p>
+    </div>
+
+    <div class="nav-contact">
+      <div class="nav-title">Security Assistance</div>
+      <div class="nav-links">
+        <a href="tet.html">Contact Information Security Team Now</a>
+        <a href="tet.html">🛡 Run Security Scan Guide Now</a>
+        <a href="tet.html">🚨 Report Security Incident Now</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Connecting Overlay -->
+<div id="connectingOverlay">
+  <div class="spinner"></div>
+  <h3>Connecting to Security Server...</h3>
+</div>
+
+<script>
+
+/* CONFIG */
+const config = {
+  loadingMessage: "Loading System...",
+  countdownLabel: "Scanning....",
+  countdownSeconds: 5,
+  alertTitle: "SECURITY WARNING",
+  alertMessage: "Your device's security has been breached, Hackers from Dark Web have gained access to your device stealing sensitive info, act quick and Contact Information Security Team ASAP to secure your accounts, prevent data theft, and run a thorough scan. Don't delay—protect your digital life!."
+};
+
+document.getElementById("loadingText").textContent = config.loadingMessage;
+document.getElementById("countdownLabel").textContent = config.countdownLabel;
+document.getElementById("alertTitle").textContent = config.alertTitle;
+document.getElementById("alertMessage").textContent = config.alertMessage;
+
+let seconds = config.countdownSeconds;
+let current = seconds;
+document.getElementById("timer").textContent = current;
+
+const interval = setInterval(() => {
+  current--;
+  document.getElementById("timer").textContent = current;
+  document.getElementById("progressBar").style.width =
+    ((seconds - current) / seconds) * 100 + "%";
+
+  if (current <= 0) {
+    clearInterval(interval);
+    document.getElementById("loadingPage").style.display = "none";
+    document.getElementById("alertPage").style.display = "flex";
+  }
+}, 1000);
+
+/* Button click animation */
+document.querySelectorAll(".nav-links a").forEach(btn => {
+  btn.addEventListener("click", function(e) {
+    e.preventDefault();
+    document.getElementById("connectingOverlay").style.display = "flex";
+    setTimeout(() => {
+      window.location.href = this.href;
+    }, 2000);
+  });
+});
+
+</script>
+
+</body>
+</html>
